@@ -1,7 +1,7 @@
 # ComfyUI Image Encryptor
 
 ComfyUI图像加密解密插件，基于 `file_encryptor_gui_plus_pro.py` 的加密算法。
-
+**不知道为什么，总是没办法在文本显示节点中显示文本，请先忽略文本显示节点与密码本查看节点，基础的加密解密功能均可实现**
 ## 功能特性
 
 1. **张量转图片节点 (TensorToImageNode)** - 将ComfyUI张量转换为PIL Image对象
@@ -15,7 +15,7 @@ ComfyUI图像加密解密插件，基于 `file_encryptor_gui_plus_pro.py` 的加
 
 ## 安装方法
 
-### 方法1：直接复制
+### 方法1：下载源码解压后复制（推荐）
 1. 将整个 `comfyui_image_encryptor` 文件夹复制到 ComfyUI 的 `custom_nodes` 目录下
 2. 重启 ComfyUI
 
@@ -49,18 +49,18 @@ pip install argon2-cffi
    - 输入：PIL Image、密码、图片格式（PNG/JPEG/WEBP）
    - 输出：原始图片、密码、加密文件名、操作信息
 5. 加密文件将自动保存到ComfyUI output文件夹下的 `.enc` 文件夹
-6. 密码会自动保存到密码本
+**如果需要将密码和对应文件保存至密码本，请使用密码本保存节点，正确连接password和encrypt_filename即可**
 
 ### 解密图片流程
 
 1. 使用 **解密节点**
-   - 文件选择：下拉列表会自动列出 `.enc` 文件夹中所有加密文件（按修改时间倒序，最新的在前）
+   - 文件选择：手动输入文件名
    - 密码：留空则自动从密码本查找，或手动输入
    - 输出：解密后的PIL Image、操作信息
 2. 使用 **图片转张量节点** 将PIL Image转换为ComfyUI张量
 3. 连接到图片预览或保存节点
 
-**注意**：如果加密文件夹中没有文件，下拉列表会显示 `(无加密文件)`
+
 
 ### 密码本管理
 
@@ -71,7 +71,7 @@ pip install argon2-cffi
 
 ## 加密算法说明
 
-本插件使用与 `file_encryptor_gui_plus_pro.py` 相同的加密算法：
+本插件使用与 `file_encryptor` 项目相同的加密算法：
 
 1. **密钥派生**：使用PBKDF2（100000轮）或Argon2id
 2. **加密算法**：AES-256-CBC
@@ -100,4 +100,5 @@ pip install argon2-cffi
 
 ## 许可证
 
-与原始项目相同
+MIT
+
